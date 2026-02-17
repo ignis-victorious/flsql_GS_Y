@@ -7,7 +7,7 @@ import flet as ft
 #
 
 
-def main(page: ft.Page):
+def main(page: ft.Page) -> None:
     #  GERNERAL INSTRUCTIONS
     page.title = "Flet SQLITE FORM"
     page.width = 1200
@@ -18,21 +18,26 @@ def main(page: ft.Page):
 
     rsm = ft.Icon(icon=ft.Icons.CLOUD_DOWNLOAD, size=55)
     #  ID
-    id = ft.TextField(label="id", border_radius=ft.border_radius.all(30), filled=True, bgcolor="#F78472", icon="")
+    id = ft.TextField(
+        label="id",
+        border_radius=30,
+        filled=True,
+        bgcolor="#F78472",
+    )
     #  NAME - ad
-    adv = ft.TextField(label="name", border_radius=ft.border_radius.all(30), filled=True, bgcolor="#F78472", icon="")
+    adv = ft.TextField(label="name", border_radius=30, filled=True, bgcolor="#F78472")
     #  PASSWORD - sifre
     psw = ft.TextField(
         label="password",
         password=True,
         can_reveal_password=True,
-        border_radius=ft.border_radius.all(30),
+        border_radius=30,
         filled=True,
         bgcolor="#F78472",
         hint_text="",
     )
     #
-    shr = ft.TextField(label="sehir", border_radius=ft.border_radius.all(30), filled=True, bgcolor="#F78472", icon="")
+    shr = ft.TextField(label="sehir", border_radius=30, filled=True, bgcolor="#F78472")
 
     rw = ft.Row(
         controls=[
@@ -64,3 +69,11 @@ def main(page: ft.Page):
 
 
 ft.run(main=main)  # type: ignore
+
+
+# def ekle(e):
+# vt =sqlite.connect deneme.db')
+# im = vt. cursor()
+# vt.commit()
+# im.execute("insert into person(id, ad, sifre, sehir) VALUES?,?,?,?)", (id.value,adv.value, psw. value, shr. value))
+# page.update()
