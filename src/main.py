@@ -1,5 +1,8 @@
 #
 #  Import LIBRARIES
+import sqlite3
+from sqlite3 import Connection, Cursor
+
 import flet as ft
 
 #  Import FILES
@@ -36,17 +39,52 @@ def main(page: ft.Page) -> None:
         bgcolor="#F78472",
         hint_text="",
     )
-    #
-    shr = ft.TextField(label="sehir", border_radius=30, filled=True, bgcolor="#F78472")
+    # CITY - sehir
+    shr = ft.TextField(label="city", border_radius=30, filled=True, bgcolor="#F78472")
+
+    #  ADD - ekle
+    def add(e: ft.ControlEvent) -> None:
+        conn: Connection = sqlite3.connect(database="./src/deneme.db")  # vt.sqlite3.connect(database= deneme.db)
+        cursor: Cursor = conn.cursor()  # im = conn.cursor()
+        cursor.execute(
+            "INSERT INTO person(name, password, city) VALUES (?,?,?)",
+            (adv.value, psw.value, shr.value),
+            # "INSERT INTO person(id, ad, sifre, sehir) VALUES (?,?,?,?)", (id.value, adv.value, psw.value, shr.value)
+        )  # im.execute()
+        conn.commit()  # vt.commit()
+        page.update()  # type: ignore
+
+    # DELETE - def sil(e):
+    def delete(e: ft.ControlEvent) -> None:
+        conn: Connection = sqlite3.connect(database="./src/deneme.db")  # vt.sqlite3.connect(database= deneme.db)
+        cursor: Cursor = conn.cursor()  # im = conn.cursor()
+        cursor.execute(
+            "DELETE FROM person WHERE id=?",
+            str(
+                id.value,
+            ),
+        )
+        conn.commit()  # vt.commit()
+        page.update()  # type: ignore
+
+    # UPDATE - def güncelle(e):
+    def update(e: ft.ControlEvent) -> None:
+        conn: Connection = sqlite3.connect(database="./src/deneme.db")  # vt.sqlite3.connect(database= deneme.db)
+        cursor: Cursor = conn.cursor()  # im = conn.cursor()
+        cursor.execute(
+            "UPDATE person SET name=?, password=?, city=? WHERE id=?", (adv.value, psw.value, shr.value, id.value)
+        )
+        conn.commit()  # vt.commit()
+        page.update()  # type: ignore
 
     rw = ft.Row(
         controls=[
             #  DELETE - sil
-            ft.ElevatedButton(content="delete", icon=ft.Icons.DELETE_FOREVER),
+            ft.Button(content="delete", icon=ft.Icons.DELETE, on_click=delete),
             #  DELETE - ekle
-            ft.ElevatedButton(content="forword", icon=ft.Icons.ARROW_FORWARD),
+            ft.Button(content="add", icon=ft.Icons.ADD, on_click=add),
             #  DELETE - güncelle
-            ft.ElevatedButton(content="edit", icon=ft.Icons.DELETE),
+            ft.Button(content="update", icon=ft.Icons.UPDATE, on_click=update),
         ],
         spacing=15,
         alignment=ft.MainAxisAlignment.CENTER,
@@ -69,11 +107,3 @@ def main(page: ft.Page) -> None:
 
 
 ft.run(main=main)  # type: ignore
-
-
-# def ekle(e):
-# vt =sqlite.connect deneme.db')
-# im = vt. cursor()
-# vt.commit()
-# im.execute("insert into person(id, ad, sifre, sehir) VALUES?,?,?,?)", (id.value,adv.value, psw. value, shr. value))
-# page.update()
